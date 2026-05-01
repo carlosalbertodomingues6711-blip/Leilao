@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #00a859;
+  --secondary: #004d26;
+  --accent: #ffcc00;
+}
+
+/* Configuração de Body para Tailwind v4 */
+body {
+  background-color: #f8f9fa;
+  color: #1f2937;
+  font-family: var(--font-nunito), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Classes Utilitárias de Fonte */
+.font-cuprum { font-family: var(--font-cuprum), sans-serif; }
+.font-roboto { font-family: var(--font-roboto), sans-serif; }
+.font-nunito { font-family: var(--font-nunito), sans-serif; }
+
+/* Scrollbar Customizado */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #00a859;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #004d26;
+}
