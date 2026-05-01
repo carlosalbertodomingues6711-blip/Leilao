@@ -18,8 +18,11 @@ export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   const banners = [
-    { title: "QUERO PARTICIPAR", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2000" },
-    { title: "LEILÕES DE ELITE", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=2000" }
+    { img: "/banners/banner1.jpg" },
+    { img: "/banners/banner2.jpg" },
+    { img: "/banners/banner3.jpg" },
+    { img: "/banners/banner4.jpg" },
+    { img: "/banners/banner5.jpg" }
   ];
 
   const categories = [
@@ -93,24 +96,44 @@ export default function HomePage() {
 
       {/* Banner Master */}
       <section className="w-full max-w-7xl mx-auto mt-4 px-4">
-         <div className="relative h-[300px] md:h-[450px] w-full overflow-hidden rounded-[2.5rem] shadow-xl">
-            <AnimatePresence mode="wait">
-               <motion.div 
-                  key={currentSlide}
-                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                  transition={{ duration: 0.8 }}
-                  className="absolute inset-0"
-               >
-                  <img src={banners[currentSlide]?.img || ''} className="w-full h-full object-cover scale-105" alt="" />
-                  <div className="absolute inset-0 bg-black/30"></div>
-                  <div className="relative h-full flex flex-col items-center justify-center space-y-6">
-                     <button className="bg-[#ffcc00] text-black px-16 py-4 rounded-full font-black uppercase text-sm shadow-2xl hover:scale-105 transition-all">
-                        {banners[currentSlide]?.title || '...'}
-                     </button>
-                  </div>
-               </motion.div>
-            </AnimatePresence>
-         </div>
+        <div className="relative w-full aspect-[1024/472] overflow-hidden rounded-[2rem] shadow-2xl group bg-gray-100">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className="absolute inset-0 w-full h-full"
+            >
+              <img
+                src={banners[currentSlide]?.img}
+                alt="Banner"
+                className="w-full h-full object-cover"
+                style={{ imageRendering: 'high-quality' }}
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Dots + Arrows */}
+          <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-3 z-20">
+            <button
+              onClick={() => setCurrentSlide(prev => (prev - 1 + banners.length) % banners.length)}
+              className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center transition-all text-white text-sm font-bold backdrop-blur-sm"
+            >‹</button>
+            {banners.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setCurrentSlide(i)}
+                className={`rounded-full transition-all duration-300 shadow-sm ${i === currentSlide ? 'w-8 h-2.5 bg-[#d4a017]' : 'w-2.5 h-2.5 bg-white/70 hover:bg-white'}`}
+              />
+            ))}
+            <button
+              onClick={() => setCurrentSlide(prev => (prev + 1) % banners.length)}
+              className="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center transition-all text-white text-sm font-bold backdrop-blur-sm"
+            >›</button>
+          </div>
+        </div>
       </section>
 
       {/* Busca e Categorias */}
